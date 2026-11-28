@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My GitHub Profile</title>
+  <meta name="description" content="개발자 프로필 페이지">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo" id="logo">Profile</span>
+    <button id="theme-toggle" class="theme-toggle" aria-label="테마 전환">🌙</button>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <img id="avatar" class="avatar" src="" alt="프로필 사진">
+      <div class="hero-text">
+        <h1 id="name"></h1>
+        <p id="headline" class="headline"></p>
+        <p id="bio" class="bio"></p>
+        <div id="hero-links" class="links"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📌 About</h2>
+      <ul id="about" class="about-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>🛠 Skills</h2>
+      <div id="skills" class="chips"></div>
+    </section>
+
+    <section class="card">
+      <h2>🚀 Projects</h2>
+      <div id="projects" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>📫 Contact</h2>
+      <div id="contact" class="links"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
