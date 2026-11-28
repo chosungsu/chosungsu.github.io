@@ -20,6 +20,10 @@
         `더 자세한 이력은 [이력 페이지](${cv})${file ? `나 [PDF](${file})` : ""}에서 볼 수 있습니다. 연락은 [${mail}](mailto:${mail})로 주세요.`,
       cvDownload: "PDF 내려받기 ↗",
       theme: "테마 전환",
+      roles: { first: "제1저자", corresponding: "교신저자", equal: "공동 제1저자" },
+      paper: "Paper",
+      code: "Code",
+      count: (n) => `${n}편`,
     },
     en: {
       skip: "Skip to content",
@@ -38,6 +42,10 @@
         `See the [CV page](${cv})${file ? ` or [PDF](${file})` : ""} for more. Reach me at [${mail}](mailto:${mail}).`,
       cvDownload: "Download PDF ↗",
       theme: "Toggle theme",
+      roles: { first: "First author", corresponding: "Corresponding", equal: "Equal contribution" },
+      paper: "Paper",
+      code: "Code",
+      count: (n) => String(n),
     },
   };
 
@@ -114,12 +122,72 @@
     return hi === lo ? hi : `${lo} — ${hi}`;
   };
 
-  const pubItem = (p) => `
+  const TYPE_MARK = { journal: "J", conference: "C", preprint: "P", patent: "Pt" };
+
+  const pubItem = (p, dot = false) => {
+    const badges = [
+      ...(p.role || []).map((r) => `<span class="badge role">${esc(ui.roles[r] || r)}</span>`),
+      p.rank ? `<span class="badge rank">${esc(p.rank)}</span>` : "",
+    ].join("");
+    const btns = [
+      p.url ? `<a class="btn" ${aAttrs(p.url)}>${ui.paper}</a>` : "",
+      p.code ? `<a class="btn" ${aAttrs(p.code)}>${ui.code}</a>` : "",
+    ].join("");
+    return `
     <li class="pub" data-type="${esc(p.type || "")}">
+      ${dot ? `<span class="tl-dot t-${esc(p.type || "")}">${TYPE_MARK[p.type] || "·"}</span>` : ""}
+      <div class="pub-body">
       <p class="meta">${esc(p.venue)} · ${esc(p.date)}${p.type ? ` <span class="badge">${esc(ui.types[p.type] || p.type)}</span>` : ""}</p>
       <h3>${p.url ? `<a ${aAttrs(p.url)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
       <p class="authors">${authors(p.authors)}</p>
+      ${badges || btns ? `<p class="pub-foot">${badges}${btns}</p>` : ""}
+      </div>
     </li>`;
+  };
+
+  // 연도별 타임라인
+  const pubTimeline = (pubs) => {
+    const years = [...new Set(pubs.map((p) => p.date.slice(0, 4)))].sort().reverse();
+    return `<div class="timeline">${years
+      .map((y) => `
+        <div class="tl-year">
+          <div class="tl-label">${esc(y)}</div>
+          <ul class="tl-items">${pubs
+            .filter((p) => p.date.startsWith(y))
+            .map((p) => pubItem(p, true))
+            .join("")}</ul>
+        </div>`)
+      .join("")}</div>`;
+  };
+
+  // 종류별 편수 막대
+  const pubStats = (pubs) => {
+    const counts = {};
+    pubs.forEach((p) => (counts[p.type] = (counts[p.type] || 0) + 1));
+    const total = pubs.length;
+    return `
+      <div class="stats">
+        <div class="stats-bar">${Object.entries(counts)
+          .map(([ty, n]) => `<span class="t-${esc(ty)}" style="flex:${n}" title="${esc(ui.types[ty] || ty)} ${n}"></span>`)
+          .join("")}</div>
+        <p class="stats-legend">${Object.entries(counts)
+          .map(([ty, n]) => `<span><i class="t-${esc(ty)}"></i>${esc(ui.types[ty] || ty)} <b>${ui.count(n)}</b></span>`)
+          .join("")}<span class="total">Total <b>${total}</b></span></p>
+      </div>`;
+  };
+
+  const notesGrid = () =>
+    SITE.notes?.items?.length
+      ? `<section>
+          ${sectionHead(t(SITE.notes.title))}
+          <div class="notes">${SITE.notes.items
+            .map((n) => {
+              const inner = `<h3>${esc(t(n.title))}</h3><p>${esc(t(n.desc))}</p>`;
+              return n.url ? `<a class="note" ${aAttrs(n.url)}>${inner}</a>` : `<div class="note">${inner}</div>`;
+            })
+            .join("")}</div>
+        </section>`
+      : "";
 
   const sectionHead = (title, link) =>
     `<div class="sec-head"><h2>${esc(title)}</h2>${link ? `<a class="more" href="${link[1]}">${esc(link[0])}</a>` : ""}</div>`;
@@ -134,17 +202,25 @@
     return `
       <section class="hero">
         <div class="hero-text">
-          <p class="eyebrow">${esc(t(SITE.eyebrow))}</p>
-          <h1>${esc(t(SITE.name))}${SITE.nameSub && lang === "ko" ? `<small>${esc(SITE.nameSub)}</small>` : ""}</h1>
+          <div class="id">
+            <img class="photo" src="${esc(SITE.photo)}" alt="${esc(t(SITE.name))}" width="96" height="96">
+            <div>
+              <p class="eyebrow">${esc(t(SITE.eyebrow))}</p>
+              <h1>${esc(t(SITE.name))}${SITE.nameSub && lang === "ko" ? `<small>${esc(SITE.nameSub)}</small>` : ""}</h1>
+              <p class="affil">${esc(t(SITE.affiliation))}</p>
+            </div>
+          </div>
           <p class="tagline">${md(SITE.tagline)}</p>
           <p>${md(SITE.bio)}</p>
           ${linkRow()}
         </div>
-        <figure class="photo">
-          <img src="${esc(SITE.photo)}" alt="${esc(t(SITE.name))}" width="200" height="240">
-          <figcaption>${esc(t(SITE.affiliation))}</figcaption>
-        </figure>
+        ${SITE.menu?.length ? `
+        <nav class="menu" aria-label="Sections">${SITE.menu
+          .map((m) => `<a ${aAttrs(m.url)}><span><b>${esc(t(m.label))}</b><small>${esc(t(m.desc))}</small></span><i>→</i></a>`)
+          .join("")}</nav>` : ""}
       </section>
+
+      ${notesGrid()}
 
       <section>
         ${sectionHead(t(SITE.focus.title), [ui.research, "research.html"])}
@@ -163,7 +239,7 @@
       ${selected.length ? `
       <section>
         ${sectionHead(ui.selected, [ui.viewAll, "research.html#publications"])}
-        <ul class="pubs">${selected.map(pubItem).join("")}</ul>
+        <ul class="pubs">${selected.map((p) => pubItem(p)).join("")}</ul>
       </section>` : ""}
 
       <section class="closing">
@@ -196,8 +272,9 @@
 
       <section id="publications">
         ${sectionHead(ui.pubs)}
+        ${pubStats(SITE.publications)}
         ${filters}
-        <ul class="pubs">${SITE.publications.map(pubItem).join("")}</ul>
+        ${pubTimeline(SITE.publications)}
       </section>
 
       ${SITE.projects?.length ? `
@@ -250,8 +327,8 @@
   document.title = t(SITE.name) + titles[page];
 
   // 사진이 없으면 숨김
-  const img = main.querySelector(".photo img");
-  if (img) img.addEventListener("error", () => img.closest(".photo").remove());
+  const img = main.querySelector("img.photo");
+  if (img) img.addEventListener("error", () => img.remove());
 
   // 논문 필터
   main.querySelectorAll(".filters button").forEach((btn) =>
@@ -259,6 +336,8 @@
       const f = btn.dataset.filter;
       main.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
       main.querySelectorAll("#publications .pub").forEach((li) => (li.hidden = f && li.dataset.type !== f));
+      // 보이는 논문이 없는 연도는 통째로 숨김
+      main.querySelectorAll(".tl-year").forEach((y) => (y.hidden = !y.querySelector(".pub:not([hidden])")));
     })
   );
 
@@ -280,5 +359,9 @@
   });
 
   // 해시(#publications 등)로 들어온 경우 렌더 후 위치 맞추기
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  if (location.hash) {
+    const go = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    go();
+    document.fonts?.ready.then(go);
+  }
 })();

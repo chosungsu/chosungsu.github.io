@@ -33,6 +33,26 @@ const SITE = {
     { label: "ORCID", url: "https://orcid.org/" },
   ],
 
+  // ---------- 소개 페이지: 오른쪽 큰 메뉴 버튼 ----------
+  menu: [
+    { label: "Publications", desc: { ko: "논문 · 특허 전체", en: "Papers & patents" }, url: "research.html#publications" },
+    { label: "Projects", desc: { ko: "연구 · 개발 프로젝트", en: "Research & dev projects" }, url: "research.html#projects" },
+    { label: "CV", desc: { ko: "학력 · 경력 · 수상", en: "Education, experience, awards" }, url: "cv.html" },
+  ],
+
+  // ---------- 소개 페이지: 카드 그리드 (가이드, 노트, 발표자료 등) ----------
+  notes: {
+    title: { ko: "가이드 & 노트", en: "Guides & Notes" },
+    items: [
+      { title: { ko: "노트 제목 1", en: "Note title 1" }, desc: { ko: "한 줄 설명을 적어 주세요.", en: "A one-line description." }, url: "https://example.com" },
+      { title: { ko: "노트 제목 2", en: "Note title 2" }, desc: { ko: "블로그 글, 튜토리얼, 발표자료 등.", en: "Blog posts, tutorials, slides." }, url: "https://example.com" },
+      { title: { ko: "노트 제목 3", en: "Note title 3" }, desc: { ko: "링크가 없으면 url 을 \"\" 로.", en: "Leave url empty for no link." }, url: "" },
+      { title: { ko: "노트 제목 4", en: "Note title 4" }, desc: { ko: "개수는 자유롭게.", en: "Any number of items." }, url: "https://example.com" },
+      { title: { ko: "노트 제목 5", en: "Note title 5" }, desc: { ko: "3열 격자로 정렬됩니다.", en: "Laid out in a 3-column grid." }, url: "https://example.com" },
+      { title: { ko: "노트 제목 6", en: "Note title 6" }, desc: { ko: "모바일에서는 1열.", en: "One column on mobile." }, url: "https://example.com" },
+    ],
+  },
+
   // ---------- 소개 페이지: 다뤄 온 문제 ----------
   focus: {
     title: { ko: "풀어 온 문제", en: "Problems I work on" },
@@ -69,15 +89,22 @@ const SITE = {
   ],
 
   // ---------- 논문 ----------
+  //  연구 페이지에서 연도별 타임라인으로 묶여 나옵니다.
+  //  role : "first"(제1저자) / "corresponding"(교신저자) / "equal"(공동 제1저자) 중 해당하는 것
+  //  rank : "JCR Q1", "Top 5%" 같은 등급 뱃지 (없으면 생략)
+  //  code : 코드 저장소 주소 (없으면 생략)
   me: "G. Hong", // 저자 목록에서 굵게 표시할 내 이름
   publications: [
     {
       title: "Paper Title Goes Here: A Subtitle If Any",
       url: "https://example.com/paper1",
+      code: "https://github.com/your-username/paper1",
       authors: "G. Hong, A. Kim, B. Lee",
       venue: "Journal of Something",
       date: "2026.08",
       type: "journal", // journal | conference | preprint | patent
+      role: ["first"],
+      rank: "JCR Q1",
       selected: true,  // 소개 페이지 '주요 논문'에 보일지
     },
     {
@@ -87,7 +114,19 @@ const SITE = {
       venue: "Proc. of Some Conference",
       date: "2026.03",
       type: "conference",
+      role: ["corresponding"],
       selected: true,
+    },
+    {
+      title: "An Earlier Journal Paper",
+      url: "https://example.com/paper3",
+      authors: "G. Hong, C. Park",
+      venue: "Another Journal",
+      date: "2025.11",
+      type: "journal",
+      role: ["first"],
+      rank: "Top 10%",
+      selected: false,
     },
     {
       title: "A Domestic Patent Title",
