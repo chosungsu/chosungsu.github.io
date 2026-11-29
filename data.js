@@ -93,32 +93,28 @@ const SITE = {
       en: "Building AI that keeps working\nwhere data is scarce and conditions are rough.",
     },
     body: {
-      ko: "광운대학교에서 데이터사이언스를 전공했고, 경희대학교 실감AX융합학부 석사 과정에서 강화학습과 딥러닝을 결합한 Physical AI를 연구할 예정입니다. 반도체 설비, 물류 재고, 서비스 로봇처럼 실제 물리 시스템에서 나온 문제를 주로 다뤄 왔습니다.",
-      en: "I studied Data Science at Kwangwoon University and will research Physical AI, combining reinforcement learning and deep learning, in the M.S. program of Immersive AX Convergence at Kyung Hee University. Most of my work has started from real physical systems: semiconductor equipment, logistics inventory and service robots.",
+      ko: "현장의 데이터는 라벨이 부족하고, 학습 환경과 실제 환경이 다르며, 여러 주체가 같은 공간을 나눠 씁니다. 이런 제약을 먼저 문제로 정의하고, 정확도보다 조기 탐지 시간·충돌 확률·지연 같은 운영 지표로 결과를 확인합니다.",
+      en: "Real-world data lacks labels, training conditions differ from deployment, and many agents share the same space. I define these constraints as the problem first, and judge results by operational metrics such as detection lead time, collision probability and delay rather than accuracy alone.",
     },
     problemsTitle: { ko: "풀어 온 문제", en: "Problems I have worked on" },
     problems: [
       {
-        ko: "반도체 펌프 센서 데이터에는 고장 라벨이 거의 없었습니다. Isolation Forest와 One-Class SVM으로 기준선을 세운 뒤 재구성·예측·분류를 함께 학습하는 멀티태스크 모델을 설계했고, 이상 패턴을 고장 모드와 연결하는 진단 파이프라인까지 만들어 기존 사람 규칙보다 5~10% 빠르게 이상을 탐지했습니다.",
-        en: "Semiconductor pump sensor data came with almost no failure labels. After baselines with Isolation Forest and One-Class SVM, I designed a multi-task model that jointly learns reconstruction, forecasting and classification, plus a diagnosis pipeline that maps anomalies to failure modes, detecting anomalies 5–10% earlier than the existing human rules.",
+        ko: "라벨 없는 이상 탐지 — 재구성·예측·분류를 함께 학습하는 모델로 기존 규칙보다 5~10% 먼저 이상을 잡아냈습니다.",
+        en: "Anomaly detection without labels — a model that jointly learns reconstruction, forecasting and classification caught anomalies 5–10% earlier than existing rules.",
       },
       {
-        ko: "산업 재고 인식에서는 110개 클래스에 클래스당 평균 5.5장, 적게는 1장의 이미지만 있었고, 근접 촬영한 학습 이미지와 여러 상품이 겹친 실제 카트 장면 사이의 차이도 컸습니다. DINOv2 특징과 SubCenter ArcFace를 쓰는 검색 방식에 가림을 흉내 낸 증강을 더해 정확도를 54%에서 72%로 높였습니다.",
-        en: "Industrial inventory recognition had 110 classes with 5.5 images per class on average, some with only one, and a large gap between close-up training shots and crowded real cart scenes. A retrieval pipeline with DINOv2 features, SubCenter ArcFace and occlusion-style augmentation raised accuracy from 54% to 72%.",
+        ko: "클래스당 5.5장의 이미지 — DINOv2 기반 검색과 가림 증강으로 인식 정확도를 54%에서 72%로 올렸습니다.",
+        en: "5.5 images per class — retrieval on DINOv2 features with occlusion augmentation raised accuracy from 54% to 72%.",
       },
       {
-        ko: "레스토랑 서비스 로봇 문제는 동시 주문, 공유 공간, 충돌 위험을 고려한 다중 에이전트 작업 할당·경로 계획으로 정의했습니다. A*·Greedy 기준선을 세운 뒤 로봇·작업·장애물 사이의 관계를 GNN으로 담은 PPO 정책을 학습해 충돌 확률과 전체 지연을 15% 이상 줄였습니다.",
-        en: "For restaurant service robots, I framed simultaneous orders, shared space and collision risk as multi-agent task allocation and path planning. Starting from an A* and greedy baseline, a PPO policy with a GNN encoding robots, tasks and obstacles cut collision probability and overall delay by more than 15%.",
+        ko: "공간을 공유하는 로봇들 — GNN 기반 PPO 정책으로 충돌 확률과 전체 지연을 15% 이상 줄였습니다.",
+        en: "Robots sharing one space — a GNN-based PPO policy cut collision probability and overall delay by more than 15%.",
       },
       {
-        ko: "한국어 수사 표현을 발음으로 바꾸는 과제에서는 GPU 자원이 제한되어 있었습니다. Pko-T5-large를 QLoRA와 양자화로 미세조정해 97%의 변환 정확도를 얻고, Streamlit 데모로 배포했습니다.",
-        en: "Converting Korean numerical expressions into pronunciations had to fit limited GPU resources. Fine-tuning Pko-T5-large with QLoRA and quantization reached 97% conversion accuracy, served through a Streamlit demo.",
+        ko: "제한된 GPU — QLoRA와 양자화로 한국어 수사 표현 변환 모델을 미세조정해 97% 정확도를 얻었습니다.",
+        en: "Limited GPU budget — QLoRA and quantization fine-tuned a Korean numeral conversion model to 97% accuracy.",
       },
     ],
-    problemsNote: {
-      ko: "분야는 달랐지만 공통된 질문은 데이터가 부족하고 환경이 거친 곳에서도 모델이 동작하게 만드는 것이었습니다. 그래서 정확도만큼 조기 탐지 시간, 충돌 확률, 서비스 지연 같은 운영 지표로 결과를 확인해 왔습니다.",
-      en: "The domains differed, but the question was the same: making models work where data is scarce and conditions are rough. That is why I check results on operational metrics such as detection lead time, collision probability and service delay, not accuracy alone.",
-    },
   },
 
   // ---------- 오른쪽: 프로젝트 ----------

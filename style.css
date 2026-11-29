@@ -120,8 +120,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 .bio { font-size: 13.5px; line-height: 1.8; }
 
-.side-tl { display: grid; gap: 14px; }
-.side-tl li { position: relative; margin-left: 3px; padding-left: 15px; border-left: 1px solid var(--line); }
+.side-tl { display: block; }
+/* 세로선이 끊기지 않도록 항목 사이 간격을 gap 대신 padding 으로 줍니다 */
+.side-tl li { position: relative; margin-left: 3px; padding: 0 0 14px 15px; border-left: 1px solid var(--line); }
+.side-tl li:last-child { padding-bottom: 0; }
 .side-marker {
   position: absolute; left: -3.5px; top: 8px;
   width: 6px; height: 6px; border-radius: 50%; background: #b7c1ce;
@@ -146,7 +148,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
   font-size: 15px; font-weight: 700; color: var(--heading);
 }
-.problems { display: grid; gap: 12px; max-width: 760px; font-size: 14.5px; line-height: 1.85; }
+.problems { display: grid; gap: 8px; max-width: 760px; font-size: 14.5px; line-height: 1.85; }
 .problems-note { color: var(--muted); }
 
 /* 사이드바 관심 분야 해시태그 */
