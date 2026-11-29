@@ -10,7 +10,6 @@
       progress: "In Progress",
       done: "Complete",
       count: (n) => `${n} Project${n > 1 ? "s" : ""}`,
-      more: "자세히",
       themeLight: "어두운 테마로 전환",
       themeDark: "밝은 테마로 전환",
     },
@@ -21,7 +20,6 @@
       progress: "In Progress",
       done: "Complete",
       count: (n) => `${n} Project${n > 1 ? "s" : ""}`,
-      more: "Details",
       themeLight: "Switch to dark theme",
       themeDark: "Switch to light theme",
     },
@@ -44,6 +42,7 @@
     trophy: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
     users: svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>'),
     badge: svg('<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>'),
+    lab: svg('<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/>'),
     flask: svg('<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/>'),
     // 테마 아이콘: 전구 (켜짐 = 밝은 테마, 꺼짐 = 어두운 테마)
     bulbOn: svg('<path d="M9 18h6M10 21h4"/><path d="M12 5a5 5 0 0 0-3 9c.6.5 1 1.1 1 1.9v.1h4v-.1c0-.8.4-1.4 1-1.9a5 5 0 0 0-3-9z" fill="currentColor" fill-opacity=".25"/><path d="M12 1v1.5M4.2 4.2l1 1M19.8 4.2l-1 1M2 11h1.5M20.5 11H22"/>', 18),
@@ -88,15 +87,15 @@
       <img class="profile-img" src="${esc(SITE.photo)}" alt="${esc(t(SITE.name))}" width="150" height="150">
       <h1 class="profile-name">${esc(t(SITE.name))}</h1>
       ${SITE.nameSub ? `<p class="profile-sub">${esc(t(SITE.nameSub))}</p>` : ""}
-      <p class="profile-title">${esc(t(SITE.title))}</p>
-      <p class="profile-affil">${esc(t(SITE.affiliation))}</p>
+      ${SITE.title ? `<p class="profile-title">${esc(t(SITE.title))}</p>` : ""}
+      <p class="profile-affil">${md(SITE.affiliation)}</p>
     </div>
 
     <ul class="profile-contact">
       ${SITE.contacts
         .map((c) => {
           const label = esc(t(c.label));
-          return `<li>${ICON[c.icon] || ICON.link}${c.url ? `<a ${aAttrs(c.url)}>${label}</a>` : `<span>${label}</span>`}</li>`;
+          return `<li${c.url ? "" : ' class="pending"'}>${ICON[c.icon] || ICON.link}${c.url ? `<a ${aAttrs(c.url)}>${label}</a>` : `<span>${label}</span>`}</li>`;
         })
         .join("")}
     </ul>
@@ -110,23 +109,24 @@
       .map((sec) => `
     <section>
       ${secHead(sec.icon, t(sec.title))}
-      <ul class="edu">
+      <ul class="side-tl">
         ${sec.items
           .map((it) => `
           <li>
-            <p class="edu-school">${esc(t(it.title))}</p>
-            ${it.sub ? `<p class="edu-degree">${esc(t(it.sub))}</p>` : ""}
-            ${it.date ? `<p class="edu-period">${esc(it.date)}</p>` : ""}
+            <span class="side-marker" aria-hidden="true"></span>
+            <p class="side-title">${esc(t(it.title))}</p>
+            <p class="side-sub">${[t(it.sub), it.date].filter(Boolean).map(esc).join(" | ")}</p>
           </li>`)
           .join("")}
       </ul>
     </section>`)
       .join("")}
 
+    ${SITE.skills?.length ? `
     <section>
       ${secHead("tool", ui.sec.skills)}
       <p class="chips">${SITE.skills.map((s) => `<span>${esc(s)}</span>`).join("")}</p>
-    </section>`;
+    </section>` : ""}`;
 
   // ---------- 오른쪽: 소개 ----------
   const intro = () => `
@@ -137,36 +137,31 @@
       <p class="interests">${SITE.intro.interests.map((s) => `<span>${esc(s)}</span>`).join("")}</p>
     </section>`;
 
-  // ---------- 오른쪽: 프로젝트 (간결한 카드 목록) ----------
+  // ---------- 오른쪽: 프로젝트 (namgyu97 Projects 목록 스타일) ----------
   const projectItem = (p) => {
-    const details = t(p.details);
+    const where = [t(p.org), p.period].filter(Boolean).join(", ");
     return `
     <li class="pj">
       <p class="pj-head">
         <span class="role${p.lead ? " lead" : ""}">${esc(t(p.role))}</span>
         <b class="pj-title">${esc(t(p.title))}</b>
-        ${p.url ? `<a class="pj-link" ${aAttrs(p.url)} aria-label="GitHub">${ICON.github}</a>` : ""}
       </p>
-      <small class="pj-meta">${[t(p.meta), p.period].filter(Boolean).map(esc).join(" | ")}</small>
-      ${p.summary ? `<p class="pj-summary">${md(p.summary)}</p>` : ""}
-      ${p.metric ? `<p class="metric">${esc(t(p.metric))}</p>` : ""}
-      ${Array.isArray(details) && details.length ? `
-      <details class="pj-more">
-        <summary>${ui.more}</summary>
-        <ul>${details.map((d) => `<li>${md(d)}</li>`).join("")}</ul>
-      </details>` : ""}
+      <small class="pj-meta">${[t(p.program), where].filter(Boolean).map(esc).join(" | ")}</small>
     </li>`;
   };
 
   const projects = () => `
     <section id="projects">
       ${secHead("flask", ui.sec.projects)}
-      ${(SITE.projectGroups || [{ key: undefined, title: "Projects" }])
-        .map((g) => {
-          const items = SITE.projects.filter((p) => p.group === g.key);
+      ${[
+        ["progress", ui.progress],
+        ["done", ui.done],
+      ]
+        .map(([key, label]) => {
+          const items = SITE.projects.filter((p) => (p.status || "done") === key);
           if (!items.length) return "";
           return `
-          <div class="status-block"><span class="status-title">${esc(t(g.title))}</span><span class="status-badge">${ui.count(items.length)}</span></div>
+          <div class="status-block"><span class="status-title">${label}</span><span class="status-badge">${ui.count(items.length)}</span></div>
           <ul class="pj-list">${items.map(projectItem).join("")}</ul>`;
         })
         .join("")}
@@ -178,7 +173,7 @@
 
   // ---------- 그리기 ----------
   document.documentElement.lang = lang;
-  document.title = `${t(SITE.name)} | ${t(SITE.title)}`;
+  document.title = `${t(SITE.name)} | ${t(SITE.nameSub)}`;
   document.getElementById("site-header").innerHTML = topbar();
   document.getElementById("sidebar").innerHTML = sidebar();
   document.getElementById("content").innerHTML = intro() + projects();
