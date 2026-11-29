@@ -2,8 +2,8 @@
 
 namgyu97.github.io 스타일의 2단(사이드바 + 본문) 프로필 사이트입니다. 빌드 도구 없이 HTML·CSS·JS만으로 동작합니다.
 
-- **왼쪽 사이드바**: 사진, 이름, 직함 뱃지, 연락처 박스, BIOGRAPHY, EDUCATION, SKILLS
-- **오른쪽 본문**: ABOUT(소개글·관심 분야), PROJECTS(진행 중/완료로 나눈 번호 타임라인)
+- **왼쪽 사이드바**: 사진, 이름, 소속, 연락처 박스, BIOGRAPHY, EDUCATION, INTERESTS(해시태그), ACTIVITIES, AWARDS & PATENTS
+- **오른쪽 본문**: ABOUT(소개글·풀어 온 문제), PROJECTS(In Progress / Complete 목록)
 - KOR/ENG 전환, 전구 아이콘으로 라이트/다크 테마 전환, 모바일 대응, 인쇄용 스타일
 
 ## 내용 바꾸기

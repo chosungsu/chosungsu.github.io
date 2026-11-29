@@ -109,8 +109,9 @@
       .map((sec) => `
     <section>
       ${secHead(sec.icon, t(sec.title))}
+      ${sec.tags ? `<p class="tags">${sec.tags.map((s) => `<span>#${esc(t(s).replace(/\s+/g, ""))}</span>`).join("")}</p>` : `
       <ul class="side-tl">
-        ${sec.items
+        ${(sec.items || [])
           .map((it) => `
           <li>
             <span class="side-marker" aria-hidden="true"></span>
@@ -118,7 +119,7 @@
             <p class="side-sub">${[t(it.sub), it.date].filter(Boolean).map(esc).join(" | ")}</p>
           </li>`)
           .join("")}
-      </ul>
+      </ul>`}
     </section>`)
       .join("")}
 
@@ -134,7 +135,12 @@
       ${secHead("spark", ui.sec.intro)}
       <p class="headline">${md(SITE.intro.headline)}</p>
       <p class="intro-body">${md(SITE.intro.body)}</p>
-      <p class="interests">${SITE.intro.interests.map((s) => `<span>${esc(s)}</span>`).join("")}</p>
+      ${SITE.intro.problems?.length ? `
+      <h3 class="problems-title">${esc(t(SITE.intro.problemsTitle))}</h3>
+      <div class="problems">
+        ${SITE.intro.problems.map((p) => `<p>${md(p)}</p>`).join("")}
+        ${SITE.intro.problemsNote ? `<p class="problems-note">${md(SITE.intro.problemsNote)}</p>` : ""}
+      </div>` : ""}
     </section>`;
 
   // ---------- 오른쪽: 프로젝트 (namgyu97 Projects 목록 스타일) ----------

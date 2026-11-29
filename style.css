@@ -142,8 +142,15 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .headline { font-size: 22px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; color: var(--heading); margin: 6px 0 14px; }
 .intro-body { font-size: 14.5px; line-height: 1.85; max-width: 760px; }
 .intro-body strong { color: var(--heading); }
-.interests { margin-top: 18px; }
-.interests span { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.problems-title {
+  margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  font-size: 15px; font-weight: 700; color: var(--heading);
+}
+.problems { display: grid; gap: 12px; max-width: 760px; font-size: 14.5px; line-height: 1.85; }
+.problems-note { color: var(--muted); }
+
+/* 사이드바 관심 분야 해시태그 */
+.tags { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; font-weight: 600; color: var(--accent); }
 
 /* 상태 블록: Key Projects · 4 Projects */
 .status-block { display: flex; justify-content: space-between; align-items: baseline; margin: 28px 0 4px; }
