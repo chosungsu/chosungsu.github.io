@@ -49,7 +49,7 @@ const SITE = {
       // 관심 분야: tags 가 있으면 해시태그(#)로 표시됩니다.
       title: "INTERESTS",
       icon: "spark",
-      tags: ["Reinforcement Learning", "Deep Learning", "Physical AI", "Multi-Agent Systems", "Computer Vision", "Anomaly Detection"],
+      tags: ["Agentic AI", "Multi-Agent Systems", "PHM", "Multimodal Learning", "Physical AI", "Computer Vision", "Reinforcement Learning"],
     },
     {
       title: "ACTIVITIES",
@@ -92,8 +92,8 @@ const SITE = {
       en: "Building AI that keeps working\nwhere data is scarce and conditions are rough.",
     },
     body: {
-      ko: "AI가 화면 밖의 물리 세계에서 스스로 판단하고 움직이게 만드는 Physical AI를 연구하고자 합니다. 강화학습으로 에이전트가 환경과 부딪히며 행동을 익히게 하고, 딥러닝으로 센서와 영상처럼 불완전한 관측을 이해하게 하는 것이 제가 그리는 두 축입니다.\n\n그중에서도 여러 로봇이 한 공간에서 역할을 나누고 협력하는 다중 에이전트 문제, 그리고 시뮬레이션에서 배운 정책이 데이터가 적고 변수가 많은 실제 환경에서도 안정적으로 동작하게 하는 문제에 가장 큰 관심을 두고 있습니다.",
-      en: "I want to research Physical AI: AI that perceives, decides and acts in the physical world beyond the screen. My two pillars are reinforcement learning, so agents learn behavior by interacting with their environment, and deep learning, so they make sense of imperfect observations from sensors and cameras.\n\nI am most drawn to multi-agent problems where several robots share one space and divide their work, and to making policies learned in simulation hold up in real environments where data is scarce and conditions keep changing.",
+      ko: "AI가 실제 현장을 이해하고, 움직이고, 스스로 운영하는 것에 관심이 있습니다.\n\n먼저 센서 시계열, 영상, 공정 로그 같은 멀티모달 정보를 함께 읽어 반도체를 비롯한 양산·공정 설비의 상태를 진단하고 고장을 미리 예측하는 PHM(예지보전)입니다. 다음은 비전 인식으로 주변을 파악하고 기기의 움직임을 제어하는 Physical AI, 그리고 여러 에이전트가 스스로 계획하고 판단하며 복잡한 작업을 끝까지 수행하는 에이전틱 시스템입니다.\n\n설비를 이해하는 PHM, 현장에서 직접 움직이는 Physical AI, 이 둘을 엮어 스스로 운영하는 에이전틱 시스템이 하나로 이어지는 AI를 만드는 것이 제 목표입니다.",
+      en: "I am interested in AI that understands real sites, acts in them and runs them on its own.\n\nThe first thread is PHM (prognostics and health management): reading multimodal signals such as sensor time series, images and process logs together to diagnose equipment and predict failures in mass-production and process technology, including semiconductors. The second is Physical AI, which uses vision to perceive its surroundings and controls the motion of devices. The third is agentic systems, where multiple agents plan, decide and carry complex tasks through to the end.\n\nMy goal is AI that connects all three: PHM that understands the equipment, Physical AI that acts on site, and agentic systems that tie them together and operate on their own.",
     },
   },
 
