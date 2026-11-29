@@ -1,186 +1,136 @@
 // =====================================================================
-//  내 정보 — 이 파일만 고치면 사이트 전체(소개 / 연구 / 이력)가 바뀝니다.
+//  내 정보 — 이 파일만 고치면 사이트 전체가 바뀝니다.
 //
 //  • 문자열은 "그냥 문자열" 또는 { ko: "...", en: "..." } 둘 다 됩니다.
-//    (영어 버전이 없으면 한국어가 그대로 나옵니다.)
-//  • 본문 안에서 [링크 텍스트](https://주소) 형식으로 링크를 넣을 수 있고,
-//    **굵게** 도 쓸 수 있습니다.
+//    (영어가 없으면 한국어가 그대로 나옵니다.)
+//  • 본문 안에서 [링크 텍스트](https://주소) 로 링크, **굵게** 로 강조할 수 있습니다.
 // =====================================================================
 const SITE = {
-  // ---------- 기본 정보 ----------
-  name: { ko: "홍길동", en: "Gildong Hong" },
-  nameSub: "Gildong Hong",            // 이름 옆에 작게 붙는 영문 이름 (필요 없으면 "")
-  brand: "Gildong Hong.",             // 상단 왼쪽 사이트 제목
-  eyebrow: { ko: "연구와 기록", en: "Research & Notes" },
-  tagline: {
-    ko: "한 줄로 나를 소개하는 문장을 적어 주세요.\n두 번째 줄도 쓸 수 있습니다.",
-    en: "A one-line sentence that introduces you.\nA second line works too.",
-  },
-  bio: {
-    ko: "○○대학교 ○○학과에서 석사 과정을 밟고 있으며, [○○ Lab](https://example.com)에서 ○○ 교수님과 함께 연구하고 있습니다. 관심 분야와 지금 하고 있는 일을 두세 문장으로 적어 주세요.",
-    en: "I am an M.S. student in ○○ at ○○ University, working with Prof. ○○ at [○○ Lab](https://example.com). Describe your interests and current work in two or three sentences.",
-  },
-  photo: "images/profile.svg",        // 본인 사진: images/profile.jpg 로 넣고 경로 수정
-  affiliation: { ko: "○○대학교 / ○○학과", en: "○○ University / Dept. of ○○" },
-  github: "https://github.com/your-username",
-  email: "you@example.com",
-  cvFile: "",                          // 예: "files/cv.pdf" (없으면 "")
+  // ---------- 기본 정보 (왼쪽 사이드바) ----------
+  name: { ko: "조성수", en: "Sungsu Cho" },
+  nameSub: { ko: "Sungsu Cho", en: "조성수" },
+  title: { ko: "석사 과정 진학 예정", en: "Incoming M.S. Student" },
+  affiliation: { ko: "광운대학교 졸업", en: "Kwangwoon University" },
+  photo: "images/profile.jpg",
+  github: "https://github.com/chosungsu",
 
-  links: [
-    { label: "Email", url: "mailto:you@example.com" },
-    { label: "Google Scholar", url: "https://scholar.google.com/" },
-    { label: "GitHub", url: "https://github.com/your-username" },
-    { label: "ORCID", url: "https://orcid.org/" },
+  // 연락처 박스. icon: mail | github | scholar | orcid | link | location
+  contacts: [
+    // { icon: "mail", label: "you@example.com", url: "mailto:you@example.com" },  ← 공개해도 되는 메일을 적고 주석 해제
+    { icon: "github", label: "github.com/chosungsu", url: "https://github.com/chosungsu" },
+    { icon: "location", label: { ko: "서울, 대한민국", en: "Seoul, Korea" } },
   ],
 
-  // ---------- 소개 페이지: 오른쪽 큰 메뉴 버튼 ----------
-  menu: [
-    { label: "Publications", desc: { ko: "논문 · 특허 전체", en: "Papers & patents" }, url: "research.html#publications" },
-    { label: "Projects", desc: { ko: "연구 · 개발 프로젝트", en: "Research & dev projects" }, url: "research.html#projects" },
-    { label: "CV", desc: { ko: "학력 · 경력 · 수상", en: "Education, experience, awards" }, url: "cv.html" },
-  ],
-
-  // ---------- 소개 페이지: 카드 그리드 (가이드, 노트, 발표자료 등) ----------
-  notes: {
-    title: { ko: "가이드 & 노트", en: "Guides & Notes" },
-    items: [
-      { title: { ko: "노트 제목 1", en: "Note title 1" }, desc: { ko: "한 줄 설명을 적어 주세요.", en: "A one-line description." }, url: "https://example.com" },
-      { title: { ko: "노트 제목 2", en: "Note title 2" }, desc: { ko: "블로그 글, 튜토리얼, 발표자료 등.", en: "Blog posts, tutorials, slides." }, url: "https://example.com" },
-      { title: { ko: "노트 제목 3", en: "Note title 3" }, desc: { ko: "링크가 없으면 url 을 \"\" 로.", en: "Leave url empty for no link." }, url: "" },
-      { title: { ko: "노트 제목 4", en: "Note title 4" }, desc: { ko: "개수는 자유롭게.", en: "Any number of items." }, url: "https://example.com" },
-      { title: { ko: "노트 제목 5", en: "Note title 5" }, desc: { ko: "3열 격자로 정렬됩니다.", en: "Laid out in a 3-column grid." }, url: "https://example.com" },
-      { title: { ko: "노트 제목 6", en: "Note title 6" }, desc: { ko: "모바일에서는 1열.", en: "One column on mobile." }, url: "https://example.com" },
-    ],
+  biography: {
+    ko: "광운대학교에서 데이터사이언스를 전공했습니다. 적은 데이터와 현실의 노이즈 속에서도 동작하는 모델에 관심이 많으며, 산업 현장의 비전·시계열 문제를 직접 풀어 왔습니다. 현재는 **Physical AI**와 **Vision Agent**를 공부하며 석사 과정 진학을 준비하고 있습니다.",
+    en: "I majored in Data Science at Kwangwoon University. I care about models that keep working with scarce data and real-world noise, and I have worked on vision and time-series problems from industrial settings. I am now studying **Physical AI** and **Vision Agents** while preparing for graduate school.",
   },
 
-  // ---------- 소개 페이지: 다뤄 온 문제 ----------
-  focus: {
-    title: { ko: "풀어 온 문제", en: "Problems I work on" },
-    items: [
-      {
-        title: { ko: "문제 1 — 짧은 제목", en: "Problem 1 — short title" },
-        text: {
-          ko: "어떤 문제였는지, 어떻게 접근했는지, 결과가 어땠는지 **숫자**와 함께 적어 주세요.",
-          en: "What the problem was, how you approached it, and the result — with **numbers**.",
-        },
-      },
-      {
-        title: { ko: "문제 2 — 짧은 제목", en: "Problem 2 — short title" },
-        text: { ko: "두 번째 연구/프로젝트 요약.", en: "Summary of a second project." },
-      },
-      {
-        title: { ko: "문제 3 — 짧은 제목", en: "Problem 3 — short title" },
-        text: { ko: "세 번째 연구/프로젝트 요약.", en: "Summary of a third project." },
-      },
-    ],
-    keywords: ["Keyword A", "Keyword B", "Keyword C"],
-  },
-
-  // ---------- 소식 (최신순으로 적기) ----------
-  recentNewsCount: 5, // 이 개수만큼 '최근 소식', 나머지는 '이전 소식'(접힘)
-  news: [
-    { date: "2026.10", text: { ko: "○○ 학회에서 발표했습니다.", en: "Presented at ○○ Conference." } },
-    { date: "2026.08", text: { ko: "○○ 논문이 게재되었습니다.", en: "Paper published in ○○." } },
-    { date: "2026.05", text: { ko: "○○ 대회에서 수상했습니다.", en: "Won an award at ○○." } },
-    { date: "2026.03", text: { ko: "○○ 특허를 출원했습니다.", en: "Filed a patent on ○○." } },
-    { date: "2026.01", text: { ko: "○○ 연구실에 합류했습니다.", en: "Joined ○○ Lab." } },
-    { date: "2025.09", text: { ko: "○○ 프로젝트를 시작했습니다.", en: "Started the ○○ project." } },
-    { date: "2025.06", text: { ko: "○○ 학과를 졸업했습니다.", en: "Graduated from ○○." } },
-  ],
-
-  // ---------- 논문 ----------
-  //  연구 페이지에서 연도별 타임라인으로 묶여 나옵니다.
-  //  role : "first"(제1저자) / "corresponding"(교신저자) / "equal"(공동 제1저자) 중 해당하는 것
-  //  rank : "JCR Q1", "Top 5%" 같은 등급 뱃지 (없으면 생략)
-  //  code : 코드 저장소 주소 (없으면 생략)
-  me: "G. Hong", // 저자 목록에서 굵게 표시할 내 이름
-  publications: [
+  education: [
     {
-      title: "Paper Title Goes Here: A Subtitle If Any",
-      url: "https://example.com/paper1",
-      code: "https://github.com/your-username/paper1",
-      authors: "G. Hong, A. Kim, B. Lee",
-      venue: "Journal of Something",
-      date: "2026.08",
-      type: "journal", // journal | conference | preprint | patent
-      role: ["first"],
-      rank: "JCR Q1",
-      selected: true,  // 소개 페이지 '주요 논문'에 보일지
-    },
-    {
-      title: "Another Paper Title",
-      url: "https://example.com/paper2",
-      authors: "A. Kim, G. Hong",
-      venue: "Proc. of Some Conference",
-      date: "2026.03",
-      type: "conference",
-      role: ["corresponding"],
-      selected: true,
-    },
-    {
-      title: "An Earlier Journal Paper",
-      url: "https://example.com/paper3",
-      authors: "G. Hong, C. Park",
-      venue: "Another Journal",
-      date: "2025.11",
-      type: "journal",
-      role: ["first"],
-      rank: "Top 10%",
-      selected: false,
-    },
-    {
-      title: "A Domestic Patent Title",
-      url: "",
-      authors: "G. Hong, A. Kim",
-      venue: "KR Patent Application 10-2026-0000000",
-      date: "2026.03",
-      type: "patent",
-      selected: false,
+      period: "2018 — 2024",
+      school: { ko: "광운대학교", en: "Kwangwoon University" },
+      degree: { ko: "학사 · 데이터사이언스", en: "B.S. in Data Science" },
     },
   ],
 
-  // ---------- 연구 페이지: 프로젝트 ----------
+  awards: [
+    {
+      date: "2023.02",
+      title: { ko: "장려상", en: "Honorable Mention" },
+      event: { ko: "산학 SW 연계 프로젝트", en: "Industry-Academia SW Collaboration Project" },
+      note: { ko: "이상 탐지 알고리즘 개발", en: "Anomaly detection algorithm" },
+    },
+  ],
+
+  skills: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Hugging Face", "FAISS", "Docker", "Linux", "Git"],
+
+  // ---------- 오른쪽: 소개 ----------
+  intro: {
+    headline: {
+      ko: "적은 데이터로도 현실에서 동작하는\n비전 · 산업 AI를 만듭니다.",
+      en: "Building vision and industrial AI\nthat works in the real world with little data.",
+    },
+    body: {
+      ko: "벤치마크에서는 잘 되지만 현장에서는 무너지는 모델을 여러 번 마주했습니다. 그래서 **학습과 추론 환경의 차이(domain gap)**, **극소량 데이터**, **라벨 없는 센서 데이터**처럼 실제 데이터가 가진 제약을 먼저 이해하고, 그 제약을 견디는 표현(representation)을 설계하는 데 집중합니다.",
+      en: "I have seen many models that shine on benchmarks and fail in the field. So I start from the constraints of real data — **domain gaps between training and deployment**, **extreme few-shot settings**, **unlabeled sensor streams** — and design representations that survive them.",
+    },
+    interests: ["Computer Vision", "Few-shot Learning", "Industrial AI", "Time-series Anomaly Detection", "Physical AI", "Vision Agents"],
+  },
+
+  // ---------- 오른쪽: 프로젝트 ----------
+  //  status : "progress"(진행 중) | "done"(완료)
+  //  kind   : 원 아래 작은 글자 (VISION / TS / NLP / TOOL 등)
+  //  role   : 맡은 역할 칩
+  //  metric : 파란 글씨로 강조할 성과 한 줄
   projects: [
     {
-      title: { ko: "프로젝트 A", en: "Project A" },
-      period: "2026.01 — 현재",
-      text: { ko: "무엇을 만들었는지 한두 문장으로.", en: "One or two sentences on what you built." },
-      tags: ["Python", "PyTorch"],
-      url: "https://github.com/your-username/project-a",
+      status: "done",
+      kind: "VISION",
+      title: "ORCA: Object Representation for Cross-domain Adaptation",
+      role: { ko: "모델 설계 · 구현", en: "Model design & implementation" },
+      team: { ko: "4인 팀 · CJ대한통운 산학 과제", en: "Team of 4 · CJ Logistics industry project" },
+      period: "2026.07 — 2026.08",
+      text: {
+        ko: "클래스당 평균 5.5장의 이미지만으로 실제 장바구니 속 상품을 인식하는 Few-shot 객체 인식 프레임워크. 일반 FSOD 모델이 domain gap과 scale mismatch에서 무너지는 것을 확인하고, **DINOv2 임베딩 + Sub-center ArcFace + FAISS 검색** 구조로 전환했습니다. 도메인·스케일 적응 모듈(DAFA, SAFA)을 더해 재학습 없이 새 클래스를 추가할 수 있습니다.",
+        en: "Few-shot product recognition in real shopping baskets with an average of 5.5 images per class. After classic FSOD models broke under domain gap and scale mismatch, I switched to **DINOv2 embeddings + Sub-center ArcFace + FAISS retrieval**, adding domain/scale adaptation modules (DAFA, SAFA). New classes are added without retraining.",
+      },
+      metric: { ko: "정확도 54.0% → 72.0%", en: "Accuracy 54.0% → 72.0%" },
+      tags: ["DINOv2", "Metric Learning", "FAISS", "PyTorch"],
+      url: "https://github.com/chosungsu/orca",
     },
     {
-      title: { ko: "프로젝트 B", en: "Project B" },
-      period: "2025.03 — 2025.12",
-      text: { ko: "두 번째 프로젝트 설명.", en: "Description of the second project." },
-      tags: ["Raspberry Pi", "TFLite"],
+      status: "done",
+      kind: "TS",
+      title: "MDR-AD: Multi-Stream Deep Residual Anomaly Detection",
+      role: { ko: "개인 프로젝트", en: "Solo project" },
+      period: "2026.06",
+      text: {
+        ko: "산업 설비 다변량 센서 데이터를 위한 비지도 이상 탐지 모델. **Transformer(전역 문맥) · ResNet-1D(국소 패턴) · 속성 행렬 VAE(센서 간 상관)** 세 스트림을 결합하고, 2-성분 GMM으로 정상/주의/위험 경계를 자동으로 학습합니다. TCAD, MSCVAE와 비교 실험했습니다.",
+        en: "Unsupervised anomaly detection for multivariate industrial sensor data. Fuses three streams — **Transformer (global context), ResNet-1D (local patterns), attribute-matrix VAE (cross-sensor correlation)** — and learns Normal/Warning/Danger boundaries with a 2-component GMM. Benchmarked against TCAD and MSCVAE.",
+      },
+      metric: { ko: "비교 모델 중 가장 낮은 위험 오탐률 8.3%", en: "Lowest danger false-positive rate among baselines: 8.3%" },
+      tags: ["Transformer", "VAE", "GMM", "Time-series"],
+      url: "https://github.com/chosungsu/mdr-ad",
+    },
+    {
+      status: "done",
+      kind: "TOOL",
+      title: "LaB_it: Click-based Segmentation Labeling Tool",
+      role: { ko: "개인 프로젝트", en: "Solo project" },
+      period: "2025.06",
+      text: {
+        ko: "클릭 몇 번으로 객체를 분할하고 결과를 관리하는 데스크톱 라벨링 도구. CustomTkinter로 GUI를 만들고 Google Drive 연동으로 데이터셋을 바로 주고받을 수 있게 했습니다.",
+        en: "A desktop labeling tool that segments objects with a few clicks and manages results. Built the GUI with CustomTkinter and added Google Drive sync for datasets.",
+      },
+      tags: ["CustomTkinter", "OpenCV", "Segmentation"],
+      url: "https://github.com/chosungsu/LaB_it",
+    },
+    {
+      status: "done",
+      kind: "NLP",
+      title: "T5N2: Korean Numeral Text Normalization",
+      role: { ko: "개인 프로젝트", en: "Solo project" },
+      period: "2025.01 — 2025.02",
+      text: {
+        ko: "한국어 문장 속 숫자 표현('1', '10', '백' 등)을 문맥에 맞는 한글 읽기로 바꾸는 텍스트 정규화 모델. **pko-t5-large**를 미세조정하고, 괄호 안 정답 일치도와 나머지 텍스트 보존율을 따로 재는 평가 지표를 설계했습니다.",
+        en: "Text normalization that turns numerals in Korean sentences into context-appropriate readings. Fine-tuned **pko-t5-large** and designed metrics that separately score bracketed-span accuracy and preservation of the remaining text.",
+      },
+      tags: ["T5", "Hugging Face", "NLP"],
+      url: "https://github.com/chosungsu/T5N2",
+    },
+    {
+      status: "done",
+      kind: "OCR",
+      title: "OCR Viewer: AI OCR PDF Viewer",
+      role: { ko: "개인 프로젝트", en: "Solo project" },
+      period: "",
+      text: {
+        ko: "PDF 문서를 열면 AI OCR로 텍스트를 인식해 검색·복사할 수 있게 해 주는 뷰어.",
+        en: "A PDF viewer that runs AI OCR so scanned text can be searched and copied.",
+      },
+      tags: ["OCR", "PDF"],
       url: "",
-    },
-  ],
-
-  // ---------- 이력 페이지 ----------
-  cv: [
-    {
-      title: { ko: "학력", en: "Education" },
-      items: [
-        { period: "2025 — 현재", title: { ko: "석사, ○○학과", en: "M.S., ○○" }, org: { ko: "○○대학교", en: "○○ University" }, note: { ko: "지도교수: ○○○", en: "Advisor: Prof. ○○" } },
-        { period: "2019 — 2025", title: { ko: "학사, ○○학과", en: "B.S., ○○" }, org: { ko: "○○대학교", en: "○○ University" } },
-      ],
-    },
-    {
-      title: { ko: "경력", en: "Experience" },
-      items: [
-        { period: "2024.07 — 2024.08", title: { ko: "연구 인턴", en: "Research Intern" }, org: "○○ Inc.", note: { ko: "하신 일 한 줄.", en: "One line about what you did." } },
-      ],
-    },
-    {
-      title: { ko: "수상", en: "Awards" },
-      items: [
-        { period: "2026.05", title: { ko: "우수논문상", en: "Best Paper Award" }, org: { ko: "○○학회", en: "○○ Society" } },
-      ],
-    },
-    {
-      title: { ko: "기술", en: "Skills" },
-      tags: ["Python", "PyTorch", "scikit-learn", "SQL", "Git", "Linux"],
     },
   ],
 };

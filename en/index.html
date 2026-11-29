@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 이 페이지는 /en/ 에 있지만 CSS·JS·이미지는 사이트 루트 기준으로 불러옵니다 -->
+  <base href="../">
+  <title>Sungsu Cho | Incoming M.S. Student</title>
+  <meta name="description" content="Sungsu Cho — Computer Vision · Industrial AI · Incoming M.S. student">
+  <link rel="alternate" hreflang="ko" href="ko/">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // 깜빡임 방지: 저장된 테마 / 시스템 설정을 먼저 적용
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main id="content" class="main"></main>
+  </div>
+  <footer id="site-footer" class="footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

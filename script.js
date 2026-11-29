@@ -5,363 +5,225 @@
   const UI = {
     ko: {
       skip: "본문으로 건너뛰기",
-      nav: { about: "소개", research: "연구", cv: "이력" },
-      langBtn: "EN",
-      research: "연구 목록 ↗",
-      recent: "최근 소식",
-      older: "이전 소식",
-      selected: "주요 논문",
-      viewAll: "전체 보기 ↗",
-      pubs: "논문 및 특허",
-      projects: "프로젝트",
-      types: { journal: "저널", conference: "학회", preprint: "프리프린트", patent: "특허" },
-      all: "전체",
-      closing: (cv, file, mail) =>
-        `더 자세한 이력은 [이력 페이지](${cv})${file ? `나 [PDF](${file})` : ""}에서 볼 수 있습니다. 연락은 [${mail}](mailto:${mail})로 주세요.`,
-      cvDownload: "PDF 내려받기 ↗",
-      theme: "테마 전환",
-      roles: { first: "제1저자", corresponding: "교신저자", equal: "공동 제1저자" },
-      paper: "Paper",
-      code: "Code",
-      count: (n) => `${n}편`,
+      nav: { about: "소개", projects: "프로젝트" },
+      sec: { bio: "BIOGRAPHY", edu: "EDUCATION", awards: "AWARDS", skills: "SKILLS", intro: "ABOUT", projects: "PROJECTS" },
+      progress: "In Progress",
+      done: "Complete",
+      count: (n) => `${n} Project${n > 1 ? "s" : ""}`,
+      themeLight: "어두운 테마로 전환",
+      themeDark: "밝은 테마로 전환",
     },
     en: {
       skip: "Skip to content",
-      nav: { about: "About", research: "Research", cv: "CV" },
-      langBtn: "KO",
-      research: "Research ↗",
-      recent: "Recent news",
-      older: "Older news",
-      selected: "Selected publications",
-      viewAll: "View all ↗",
-      pubs: "Publications & Patents",
-      projects: "Projects",
-      types: { journal: "Journal", conference: "Conference", preprint: "Preprint", patent: "Patent" },
-      all: "All",
-      closing: (cv, file, mail) =>
-        `See the [CV page](${cv})${file ? ` or [PDF](${file})` : ""} for more. Reach me at [${mail}](mailto:${mail}).`,
-      cvDownload: "Download PDF ↗",
-      theme: "Toggle theme",
-      roles: { first: "First author", corresponding: "Corresponding", equal: "Equal contribution" },
-      paper: "Paper",
-      code: "Code",
-      count: (n) => String(n),
+      nav: { about: "About", projects: "Projects" },
+      sec: { bio: "BIOGRAPHY", edu: "EDUCATION", awards: "AWARDS", skills: "SKILLS", intro: "ABOUT", projects: "PROJECTS" },
+      progress: "In Progress",
+      done: "Complete",
+      count: (n) => `${n} Project${n > 1 ? "s" : ""}`,
+      themeLight: "Switch to dark theme",
+      themeDark: "Switch to light theme",
     },
   };
 
+  // ---------- 아이콘 (인라인 SVG) ----------
+  const svg = (d, size = 16) =>
+    `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    github: svg('<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'),
+    scholar: svg('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
+    orcid: svg('<circle cx="12" cy="12" r="9"/><path d="M9 8v8M12 8h1.5a4 4 0 0 1 0 8H12z"/>'),
+    link: svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    location: svg('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+    user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+    cap: svg('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>'),
+    tool: svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+    spark: svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+    trophy: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+    flask: svg('<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/>'),
+    // 테마 아이콘: 전구 (켜짐 = 밝은 테마, 꺼짐 = 어두운 테마)
+    bulbOn: svg('<path d="M9 18h6M10 21h4"/><path d="M12 5a5 5 0 0 0-3 9c.6.5 1 1.1 1 1.9v.1h4v-.1c0-.8.4-1.4 1-1.9a5 5 0 0 0-3-9z" fill="currentColor" fill-opacity=".25"/><path d="M12 1v1.5M4.2 4.2l1 1M19.8 4.2l-1 1M2 11h1.5M20.5 11H22"/>', 18),
+    bulbOff: svg('<path d="M9 18h6M10 21h4"/><path d="M12 5a5 5 0 0 0-3 9c.6.5 1 1.1 1 1.9v.1h4v-.1c0-.8.4-1.4 1-1.9a5 5 0 0 0-3-9z"/>', 18),
+  };
+
   // ---------- helpers ----------
-  const lang = localStorage.getItem("lang") === "en" ? "en" : "ko";
+  const lang = document.documentElement.lang === "en" ? "en" : "ko"; // ko/index.html, en/index.html 이 정함
   const ui = UI[lang];
   const t = (v) => (v == null ? "" : typeof v === "string" ? v : v[lang] ?? v.ko ?? "");
-
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
   const safeUrl = (u) => (/^\s*(javascript|data|vbscript):/i.test(u) ? "#" : u);
-  const isExternal = (u) => /^https?:/i.test(u);
-  const aAttrs = (u) => `href="${esc(safeUrl(u))}"${isExternal(u) ? ' target="_blank" rel="noopener"' : ""}`;
-
-  // 아주 작은 마크다운: [text](url), **bold**, 줄바꿈
+  const aAttrs = (u) => `href="${esc(safeUrl(u))}"${/^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : ""}`;
   const md = (s) =>
     esc(t(s))
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, url) => `<a ${aAttrs(url.replace(/&amp;/g, "&"))}>${txt}</a>`)
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\n/g, "<br>");
 
-  const authors = (s) => {
-    const e = esc(s);
-    return SITE.me ? e.split(esc(SITE.me)).join(`<strong>${esc(SITE.me)}</strong>`) : e;
-  };
+  const secHead = (icon, title) => `<h2 class="sec-head">${ICON[icon]}<span>${esc(title)}</span></h2>`;
 
-  const page = document.body.dataset.page || "about";
-
-  // ---------- 공통: 헤더 / 푸터 ----------
-  function header() {
-    const items = [
-      ["about", "index.html"],
-      ["research", "research.html"],
-      ["cv", "cv.html"],
-    ]
-      .map(([k, href]) => `<a href="${href}"${k === page ? ' aria-current="page"' : ""}>${ui.nav[k]}</a>`)
-      .join("");
-    return `
-      <a class="skip" href="#content">${ui.skip}</a>
-      <div class="wrap nav">
-        <a class="brand" href="index.html">${esc(SITE.brand)}</a>
-        <nav>${items}
-          <button type="button" id="lang-toggle">${ui.langBtn}</button>
-          <button type="button" id="theme-toggle" aria-label="${ui.theme}"></button>
-        </nav>
-      </div>`;
-  }
-
-  function footer() {
-    const year = new Date().getFullYear();
-    return `
-      <div class="wrap foot">
-        <span>© ${year} ${esc(t(SITE.name))}</span>
-        <span class="foot-links">
-          <a href="mailto:${esc(SITE.email)}">Email</a>
-          <a ${aAttrs(SITE.github)}>GitHub</a>
-        </span>
-      </div>`;
-  }
-
-  // ---------- 조각들 ----------
-  const linkRow = () =>
-    `<p class="link-row">${SITE.links.map((l) => `<a ${aAttrs(l.url)}>${esc(l.label)}</a>`).join("")}</p>`;
-
-  const newsList = (items) =>
-    `<ul class="news">${items
-      .map((n) => `<li><time>${esc(n.date)}</time><span>${md(n.text)}</span></li>`)
-      .join("")}</ul>`;
-
-  const yearRange = (items) => {
-    const ys = items.map((n) => n.date.slice(0, 4));
-    const hi = ys[0], lo = ys[ys.length - 1];
-    return hi === lo ? hi : `${lo} — ${hi}`;
-  };
-
-  const TYPE_MARK = { journal: "J", conference: "C", preprint: "P", patent: "Pt" };
-
-  const pubItem = (p, dot = false) => {
-    const badges = [
-      ...(p.role || []).map((r) => `<span class="badge role">${esc(ui.roles[r] || r)}</span>`),
-      p.rank ? `<span class="badge rank">${esc(p.rank)}</span>` : "",
-    ].join("");
-    const btns = [
-      p.url ? `<a class="btn" ${aAttrs(p.url)}>${ui.paper}</a>` : "",
-      p.code ? `<a class="btn" ${aAttrs(p.code)}>${ui.code}</a>` : "",
-    ].join("");
-    return `
-    <li class="pub" data-type="${esc(p.type || "")}">
-      ${dot ? `<span class="tl-dot t-${esc(p.type || "")}">${TYPE_MARK[p.type] || "·"}</span>` : ""}
-      <div class="pub-body">
-      <p class="meta">${esc(p.venue)} · ${esc(p.date)}${p.type ? ` <span class="badge">${esc(ui.types[p.type] || p.type)}</span>` : ""}</p>
-      <h3>${p.url ? `<a ${aAttrs(p.url)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
-      <p class="authors">${authors(p.authors)}</p>
-      ${badges || btns ? `<p class="pub-foot">${badges}${btns}</p>` : ""}
+  // ---------- 상단 바 ----------
+  const topbar = () => `
+    <button type="button" class="skip" data-scroll="content">${ui.skip}</button>
+    <div class="topbar">
+      <nav class="anchors">
+        <button type="button" data-scroll="about">${ui.nav.about}</button>
+        <button type="button" data-scroll="projects">${ui.nav.projects}</button>
+      </nav>
+      <div class="lang" aria-label="Language">
+        <a href="ko/" hreflang="ko"${lang === "ko" ? ' aria-current="page"' : ""}>KOR</a>
+        <span aria-hidden="true">|</span>
+        <a href="en/" hreflang="en"${lang === "en" ? ' aria-current="page"' : ""}>ENG</a>
       </div>
+      <button type="button" id="theme-toggle" class="theme"></button>
+    </div>`;
+
+  // ---------- 왼쪽 사이드바 ----------
+  const sidebar = () => `
+    <div class="profile">
+      <img class="profile-img" src="${esc(SITE.photo)}" alt="${esc(t(SITE.name))}" width="150" height="150">
+      <h1 class="profile-name">${esc(t(SITE.name))}</h1>
+      ${SITE.nameSub ? `<p class="profile-sub">${esc(t(SITE.nameSub))}</p>` : ""}
+      <p class="profile-title">${esc(t(SITE.title))}</p>
+      <p class="profile-affil">${esc(t(SITE.affiliation))}</p>
+    </div>
+
+    <ul class="profile-contact">
+      ${SITE.contacts
+        .map((c) => {
+          const label = esc(t(c.label));
+          return `<li>${ICON[c.icon] || ICON.link}${c.url ? `<a ${aAttrs(c.url)}>${label}</a>` : `<span>${label}</span>`}</li>`;
+        })
+        .join("")}
+    </ul>
+
+    <section>
+      ${secHead("user", ui.sec.bio)}
+      <p class="bio">${md(SITE.biography)}</p>
+    </section>
+
+    <section>
+      ${secHead("cap", ui.sec.edu)}
+      <ul class="edu">
+        ${SITE.education
+          .map((e) => `
+          <li>
+            <p class="edu-school">${esc(t(e.school))}</p>
+            <p class="edu-degree">${esc(t(e.degree))}</p>
+            <p class="edu-period">${esc(e.period)}</p>
+          </li>`)
+          .join("")}
+      </ul>
+    </section>
+
+    ${SITE.awards?.length ? `
+    <section>
+      ${secHead("trophy", ui.sec.awards)}
+      <ul class="edu awards">
+        ${SITE.awards
+          .map((a) => `
+          <li>
+            <p class="edu-school">${esc(t(a.title))}<span class="award-event"> · ${esc(t(a.event))}</span></p>
+            ${a.note ? `<p class="edu-degree">${esc(t(a.note))}</p>` : ""}
+            <p class="edu-period">${esc(a.date)}</p>
+          </li>`)
+          .join("")}
+      </ul>
+    </section>` : ""}
+
+    <section>
+      ${secHead("tool", ui.sec.skills)}
+      <p class="chips">${SITE.skills.map((s) => `<span>${esc(s)}</span>`).join("")}</p>
+    </section>`;
+
+  // ---------- 오른쪽: 소개 ----------
+  const intro = () => `
+    <section id="about">
+      ${secHead("spark", ui.sec.intro)}
+      <p class="headline">${md(SITE.intro.headline)}</p>
+      <p class="intro-body">${md(SITE.intro.body)}</p>
+      <p class="interests">${SITE.intro.interests.map((s) => `<span>${esc(s)}</span>`).join("")}</p>
+    </section>`;
+
+  // ---------- 오른쪽: 프로젝트 (번호 타임라인) ----------
+  const projectItem = (p, n) => `
+    <li class="tl-item">
+      <div class="marker-wrap"><div class="marker">${n}</div><div class="marker-type">${esc(p.kind || "")}</div></div>
+      <article class="tl-card">
+        <p class="tl-meta">
+          ${p.role ? `<span class="role">${esc(t(p.role))}</span>` : ""}
+          <span>${[t(p.team), p.period].filter(Boolean).map(esc).join(" · ")}</span>
+        </p>
+        <h3 class="tl-title">${p.url ? `<a ${aAttrs(p.url)}>${esc(t(p.title))}</a>` : esc(t(p.title))}</h3>
+        <p class="tl-text">${md(p.text)}</p>
+        ${p.metric ? `<p class="metric">${esc(t(p.metric))}</p>` : ""}
+        <p class="tl-foot">
+          ${(p.tags || []).map((x) => `<span class="tag">${esc(x)}</span>`).join("")}
+          ${p.url ? `<a class="btn" ${aAttrs(p.url)}>${ICON.github}GitHub</a>` : ""}
+        </p>
+      </article>
     </li>`;
+
+  const projects = () => {
+    let n = SITE.projects.length;
+    return `
+    <section id="projects">
+      ${secHead("flask", ui.sec.projects)}
+      ${[
+        ["progress", ui.progress],
+        ["done", ui.done],
+      ]
+        .map(([key, label]) => {
+          const items = SITE.projects.filter((p) => (p.status || "done") === key);
+          if (!items.length) return "";
+          return `
+          <div class="status-block"><span class="status-title">${label}</span><span class="status-badge">${ui.count(items.length)}</span></div>
+          <ol class="timeline">${items.map((p) => projectItem(p, n--)).join("")}</ol>`;
+        })
+        .join("")}
+    </section>`;
   };
 
-  // 연도별 타임라인
-  const pubTimeline = (pubs) => {
-    const years = [...new Set(pubs.map((p) => p.date.slice(0, 4)))].sort().reverse();
-    return `<div class="timeline">${years
-      .map((y) => `
-        <div class="tl-year">
-          <div class="tl-label">${esc(y)}</div>
-          <ul class="tl-items">${pubs
-            .filter((p) => p.date.startsWith(y))
-            .map((p) => pubItem(p, true))
-            .join("")}</ul>
-        </div>`)
-      .join("")}</div>`;
-  };
-
-  // 종류별 편수 막대
-  const pubStats = (pubs) => {
-    const counts = {};
-    pubs.forEach((p) => (counts[p.type] = (counts[p.type] || 0) + 1));
-    const total = pubs.length;
-    return `
-      <div class="stats">
-        <div class="stats-bar">${Object.entries(counts)
-          .map(([ty, n]) => `<span class="t-${esc(ty)}" style="flex:${n}" title="${esc(ui.types[ty] || ty)} ${n}"></span>`)
-          .join("")}</div>
-        <p class="stats-legend">${Object.entries(counts)
-          .map(([ty, n]) => `<span><i class="t-${esc(ty)}"></i>${esc(ui.types[ty] || ty)} <b>${ui.count(n)}</b></span>`)
-          .join("")}<span class="total">Total <b>${total}</b></span></p>
-      </div>`;
-  };
-
-  const notesGrid = () =>
-    SITE.notes?.items?.length
-      ? `<section>
-          ${sectionHead(t(SITE.notes.title))}
-          <div class="notes">${SITE.notes.items
-            .map((n) => {
-              const inner = `<h3>${esc(t(n.title))}</h3><p>${esc(t(n.desc))}</p>`;
-              return n.url ? `<a class="note" ${aAttrs(n.url)}>${inner}</a>` : `<div class="note">${inner}</div>`;
-            })
-            .join("")}</div>
-        </section>`
-      : "";
-
-  const sectionHead = (title, link) =>
-    `<div class="sec-head"><h2>${esc(title)}</h2>${link ? `<a class="more" href="${link[1]}">${esc(link[0])}</a>` : ""}</div>`;
-
-  // ---------- 페이지: 소개 ----------
-  function aboutPage() {
-    const recentN = SITE.recentNewsCount ?? 5;
-    const recent = SITE.news.slice(0, recentN);
-    const older = SITE.news.slice(recentN);
-    const selected = SITE.publications.filter((p) => p.selected);
-
-    return `
-      <section class="hero">
-        <div class="hero-text">
-          <div class="id">
-            <img class="photo" src="${esc(SITE.photo)}" alt="${esc(t(SITE.name))}" width="96" height="96">
-            <div>
-              <p class="eyebrow">${esc(t(SITE.eyebrow))}</p>
-              <h1>${esc(t(SITE.name))}${SITE.nameSub && lang === "ko" ? `<small>${esc(SITE.nameSub)}</small>` : ""}</h1>
-              <p class="affil">${esc(t(SITE.affiliation))}</p>
-            </div>
-          </div>
-          <p class="tagline">${md(SITE.tagline)}</p>
-          <p>${md(SITE.bio)}</p>
-          ${linkRow()}
-        </div>
-        ${SITE.menu?.length ? `
-        <nav class="menu" aria-label="Sections">${SITE.menu
-          .map((m) => `<a ${aAttrs(m.url)}><span><b>${esc(t(m.label))}</b><small>${esc(t(m.desc))}</small></span><i>→</i></a>`)
-          .join("")}</nav>` : ""}
-      </section>
-
-      ${notesGrid()}
-
-      <section>
-        ${sectionHead(t(SITE.focus.title), [ui.research, "research.html"])}
-        <div class="focus">
-          ${SITE.focus.items.map((f) => `<div><h3>${esc(t(f.title))}</h3><p>${md(f.text)}</p></div>`).join("")}
-        </div>
-        <p class="keywords">${SITE.focus.keywords.map(esc).join(" <span>/</span> ")}</p>
-      </section>
-
-      <section>
-        ${sectionHead(ui.recent)}
-        ${recent.length ? `<p class="range">${yearRange(recent)}</p>${newsList(recent)}` : ""}
-        ${older.length ? `<details><summary>${ui.older} <span class="range">${yearRange(older)}</span></summary>${newsList(older)}</details>` : ""}
-      </section>
-
-      ${selected.length ? `
-      <section>
-        ${sectionHead(ui.selected, [ui.viewAll, "research.html#publications"])}
-        <ul class="pubs">${selected.map((p) => pubItem(p)).join("")}</ul>
-      </section>` : ""}
-
-      <section class="closing">
-        <p>${md(ui.closing("cv.html", SITE.cvFile, SITE.email))}</p>
-      </section>`;
-  }
-
-  // ---------- 페이지: 연구 ----------
-  function researchPage() {
-    const types = [...new Set(SITE.publications.map((p) => p.type).filter(Boolean))];
-    const filters = types.length > 1
-      ? `<div class="filters" role="group">
-          <button type="button" data-filter="" aria-pressed="true">${ui.all}</button>
-          ${types.map((ty) => `<button type="button" data-filter="${esc(ty)}" aria-pressed="false">${esc(ui.types[ty] || ty)}</button>`).join("")}
-        </div>`
-      : "";
-
-    return `
-      <section class="page-title">
-        <p class="eyebrow">${esc(t(SITE.eyebrow))}</p>
-        <h1>${ui.nav.research}</h1>
-      </section>
-
-      <section>
-        ${sectionHead(t(SITE.focus.title))}
-        <div class="focus">
-          ${SITE.focus.items.map((f) => `<div><h3>${esc(t(f.title))}</h3><p>${md(f.text)}</p></div>`).join("")}
-        </div>
-      </section>
-
-      <section id="publications">
-        ${sectionHead(ui.pubs)}
-        ${pubStats(SITE.publications)}
-        ${filters}
-        ${pubTimeline(SITE.publications)}
-      </section>
-
-      ${SITE.projects?.length ? `
-      <section id="projects">
-        ${sectionHead(ui.projects)}
-        <ul class="projects">
-          ${SITE.projects.map((p) => `
-            <li>
-              <p class="meta">${esc(p.period || "")}</p>
-              <h3>${p.url ? `<a ${aAttrs(p.url)}>${esc(t(p.title))}</a>` : esc(t(p.title))}</h3>
-              <p>${md(p.text)}</p>
-              ${p.tags?.length ? `<p class="tags">${p.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
-            </li>`).join("")}
-        </ul>
-      </section>` : ""}`;
-  }
-
-  // ---------- 페이지: 이력 ----------
-  function cvPage() {
-    return `
-      <section class="page-title">
-        <p class="eyebrow">${esc(t(SITE.affiliation))}</p>
-        <h1>${ui.nav.cv}</h1>
-        ${SITE.cvFile ? `<p><a class="more" ${aAttrs(SITE.cvFile)}>${ui.cvDownload}</a></p>` : ""}
-      </section>
-      ${SITE.cv.map((sec) => `
-        <section>
-          ${sectionHead(t(sec.title))}
-          ${sec.items ? `<ul class="cv">${sec.items.map((it) => `
-            <li>
-              <time>${esc(it.period || "")}</time>
-              <div>
-                <h3>${esc(t(it.title))}</h3>
-                ${it.org ? `<p class="org">${esc(t(it.org))}</p>` : ""}
-                ${it.note ? `<p class="note">${md(it.note)}</p>` : ""}
-              </div>
-            </li>`).join("")}</ul>` : ""}
-          ${sec.tags ? `<p class="tags">${sec.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
-        </section>`).join("")}`;
-  }
+  const footer = () => `
+    <span>© ${new Date().getFullYear()} ${esc(t(SITE.name))}</span>
+    <a ${aAttrs(SITE.github)}>GitHub</a>`;
 
   // ---------- 그리기 ----------
   document.documentElement.lang = lang;
-  document.getElementById("site-header").innerHTML = header();
+  document.title = `${t(SITE.name)} | ${t(SITE.title)}`;
+  document.getElementById("site-header").innerHTML = topbar();
+  document.getElementById("sidebar").innerHTML = sidebar();
+  document.getElementById("content").innerHTML = intro() + projects();
   document.getElementById("site-footer").innerHTML = footer();
-  const main = document.getElementById("content");
-  main.innerHTML = { about: aboutPage, research: researchPage, cv: cvPage }[page]();
 
-  const titles = { about: "", research: ` — ${ui.nav.research}`, cv: ` — ${ui.nav.cv}` };
-  document.title = t(SITE.name) + titles[page];
+  const img = document.querySelector(".profile-img");
+  img.addEventListener("error", () => img.remove());
 
-  // 사진이 없으면 숨김
-  const img = main.querySelector("img.photo");
-  if (img) img.addEventListener("error", () => img.remove());
-
-  // 논문 필터
-  main.querySelectorAll(".filters button").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      main.querySelectorAll(".filters button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
-      main.querySelectorAll("#publications .pub").forEach((li) => (li.hidden = f && li.dataset.type !== f));
-      // 보이는 논문이 없는 연도는 통째로 숨김
-      main.querySelectorAll(".tl-year").forEach((y) => (y.hidden = !y.querySelector(".pub:not([hidden])")));
+  // 소개 / 프로젝트: 주소창에 #을 남기지 않고 해당 섹션으로 스크롤
+  document.querySelectorAll("[data-scroll]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const target = document.getElementById(b.dataset.scroll);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
     })
   );
 
-  // 언어 전환
-  document.getElementById("lang-toggle").addEventListener("click", () => {
-    localStorage.setItem("lang", lang === "ko" ? "en" : "ko");
-    location.reload();
-  });
-
   // 테마 전환 (초기값은 head 의 인라인 스크립트가 이미 적용)
   const themeBtn = document.getElementById("theme-toggle");
-  const setIcon = () => (themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀" : "☾");
-  setIcon();
+  const paint = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn.innerHTML = dark ? ICON.bulbOff : ICON.bulbOn;
+    const label = dark ? ui.themeDark : ui.themeLight;
+    themeBtn.title = label;
+    themeBtn.setAttribute("aria-label", label);
+  };
+  paint();
   themeBtn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     localStorage.setItem("theme", next);
-    setIcon();
+    paint();
   });
-
-  // 해시(#publications 등)로 들어온 경우 렌더 후 위치 맞추기
-  if (location.hash) {
-    const go = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-    go();
-    document.fonts?.ready.then(go);
-  }
 })();
