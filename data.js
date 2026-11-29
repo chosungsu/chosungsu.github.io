@@ -86,35 +86,15 @@ const SITE = {
   ],
 
   // ---------- 오른쪽: 소개 ----------
-  //  problems: "풀어 온 문제" 문단들 (문제 → 접근 → 결과 순서로 한 문단씩)
   intro: {
     headline: {
       ko: "데이터가 부족하고 환경이 거친 현장에서도\n동작하는 AI를 만듭니다.",
       en: "Building AI that keeps working\nwhere data is scarce and conditions are rough.",
     },
     body: {
-      ko: "현장의 데이터는 라벨이 부족하고, 학습 환경과 실제 환경이 다르며, 여러 주체가 같은 공간을 나눠 씁니다. 이런 제약을 먼저 문제로 정의하고, 정확도보다 조기 탐지 시간·충돌 확률·지연 같은 운영 지표로 결과를 확인합니다.",
-      en: "Real-world data lacks labels, training conditions differ from deployment, and many agents share the same space. I define these constraints as the problem first, and judge results by operational metrics such as detection lead time, collision probability and delay rather than accuracy alone.",
+      ko: "AI가 화면 밖의 물리 세계에서 스스로 판단하고 움직이게 만드는 Physical AI를 연구하고자 합니다. 강화학습으로 에이전트가 환경과 부딪히며 행동을 익히게 하고, 딥러닝으로 센서와 영상처럼 불완전한 관측을 이해하게 하는 것이 제가 그리는 두 축입니다.\n\n그중에서도 여러 로봇이 한 공간에서 역할을 나누고 협력하는 다중 에이전트 문제, 그리고 시뮬레이션에서 배운 정책이 데이터가 적고 변수가 많은 실제 환경에서도 안정적으로 동작하게 하는 문제에 가장 큰 관심을 두고 있습니다.",
+      en: "I want to research Physical AI: AI that perceives, decides and acts in the physical world beyond the screen. My two pillars are reinforcement learning, so agents learn behavior by interacting with their environment, and deep learning, so they make sense of imperfect observations from sensors and cameras.\n\nI am most drawn to multi-agent problems where several robots share one space and divide their work, and to making policies learned in simulation hold up in real environments where data is scarce and conditions keep changing.",
     },
-    problemsTitle: { ko: "풀어 온 문제", en: "Problems I have worked on" },
-    problems: [
-      {
-        ko: "라벨 없는 이상 탐지 — 재구성·예측·분류를 함께 학습하는 모델로 기존 규칙보다 5~10% 먼저 이상을 잡아냈습니다.",
-        en: "Anomaly detection without labels — a model that jointly learns reconstruction, forecasting and classification caught anomalies 5–10% earlier than existing rules.",
-      },
-      {
-        ko: "클래스당 5.5장의 이미지 — DINOv2 기반 검색과 가림 증강으로 인식 정확도를 54%에서 72%로 올렸습니다.",
-        en: "5.5 images per class — retrieval on DINOv2 features with occlusion augmentation raised accuracy from 54% to 72%.",
-      },
-      {
-        ko: "공간을 공유하는 로봇들 — GNN 기반 PPO 정책으로 충돌 확률과 전체 지연을 15% 이상 줄였습니다.",
-        en: "Robots sharing one space — a GNN-based PPO policy cut collision probability and overall delay by more than 15%.",
-      },
-      {
-        ko: "제한된 GPU — QLoRA와 양자화로 한국어 수사 표현 변환 모델을 미세조정해 97% 정확도를 얻었습니다.",
-        en: "Limited GPU budget — QLoRA and quantization fine-tuned a Korean numeral conversion model to 97% accuracy.",
-      },
-    ],
   },
 
   // ---------- 오른쪽: 프로젝트 ----------
